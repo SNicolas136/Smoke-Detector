@@ -1,32 +1,31 @@
-// Definitie pini
-#define smokeSensorPin 34 // Pinul analogic la care este conectat senzorul de fum
-#define buzzerPin      25 // Pinul digital la care este conectat buzzer-ul (D2 sau D3)
-#define ledPin         26 // Pinul digital la care este conectat un Led albastru
-#define ledPinRed      27 // Pinul digital la care este conectat un Led rosu
 
-int sensorValue = 0;            // Variabilă pentru stocarea valorii citite de la senzor si initializata la 0
+#define smokeSensorPin 34 
+#define buzzerPin      25 
+#define ledPin         26 
+#define ledPinRed      27 
 
-// Setari mod pentru pini si seriala
+int sensorValue = 0;   
+
 void setup() {
-  pinMode(buzzerPin, OUTPUT);     // Pin de iesire digitala
-  pinMode(ledPin, OUTPUT);        // Pin de iesire digitala
-  pinMode(ledPinRed, OUTPUT);        // Pin de iesire digitala
-  Serial.begin(9600);           // Seriala cu viteza de transfer 9600 bauds
+  pinMode(buzzerPin, OUTPUT);    
+  pinMode(ledPin, OUTPUT);  
+  pinMode(ledPinRed, OUTPUT);  
+  Serial.begin(9600); 
 }
-// main (bucla principala)
+
 void loop() {
-  sensorValue = analogRead(smokeSensorPin);  // Citește valoarea de la senzor
-  Serial.println(sensorValue);               // Afișează valoarea citită în monitorul serial
+  sensorValue = analogRead(smokeSensorPin); 
+  Serial.println(sensorValue);     
   
-  if (sensorValue > 3000) {                   // Pragul la care se declanșează alarma (ajustează după necesitate)
-    digitalWrite(buzzerPin, HIGH);           // Pornește buzzer-ul
-    digitalWrite(ledPin, LOW);               // Stinge ledul albastru
-    digitalWrite(ledPinRed, HIGH);               // aprinde ledul rosu
+  if (sensorValue > 3000) {   
+    digitalWrite(buzzerPin, HIGH); 
+    digitalWrite(ledPin, LOW);     
+    digitalWrite(ledPinRed, HIGH);    
   } else {
-    digitalWrite(buzzerPin, LOW);            // Oprește buzzer-ul
-    digitalWrite(ledPin, HIGH);              // Aprinde ledul albastru
-    digitalWrite(ledPinRed, LOW);               // Stinge ledul rosu
+    digitalWrite(buzzerPin, LOW);  
+    digitalWrite(ledPin, HIGH);    
+    digitalWrite(ledPinRed, LOW); 
   }
 
-  delay(90);  // Delay de 100ms înainte de următoarea citire 
+  delay(90); 
 }
